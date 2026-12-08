@@ -80,6 +80,7 @@ public class OllamaService {
         body.addProperty("model", modelo());
         body.addProperty("prompt", prompt);
         body.addProperty("stream", false);
+        body.addProperty("keep_alive", "30m");
         if (json) body.addProperty("format", "json");
         HttpRequest req = HttpRequest.newBuilder(URI.create(base() + "/api/generate"))
                 .timeout(Duration.ofMinutes(10))
@@ -115,25 +116,34 @@ public class OllamaService {
 
     public List<Pregunta> generarTest(String texto, int numPreguntas) throws IOException, InterruptedException {
         String base = texto.length() > 9000 ? texto.substring(0, 9000) : texto;
-        String prompt = "Genera " + numPreguntas + " preguntas tipo test en español basadas ÚNICAMENTE en el texto. "
-                + "Cada pregunta tiene exactamente 4 opciones y una sola correcta. Responde SOLO con JSON con este formato: "
-                + "{\"preguntas\":[{\"enunciado\":\"...\",\"opciones\":[\"...\",\"...\",\"...\",\"...\"],\"correcta\":\"A\"}]} "
-                + "donde \"correcta\" es A, B, C o D.\n\nTEXTO:\n" + base;
         List<Pregunta> res = new ArrayList<>();
-        for (int intento = 0; intento < 2 && res.isEmpty(); intento++) {
+        // Los modelos pequeños a veces devuelven menos preguntas de las pedidas o un JSON roto:
+        // se pide lo que falta hasta 4 veces, sin repetir enunciados.
+        for (int intento = 0; intento < 4 && res.size() < numPreguntas; intento++) {
+            int faltan = numPreguntas - res.size();
+            String prompt = "Genera " + faltan + " preguntas tipo test en español basadas ÚNICAMENTE en el texto. "
+                    + "Cada pregunta tiene exactamente 4 opciones y una sola correcta. Responde SOLO con JSON con este formato: "
+                    + "{\"preguntas\":[{\"enunciado\":\"...\",\"opciones\":[\"...\",\"...\",\"...\",\"...\"],\"correcta\":\"A\"}]} "
+                    + "donde \"correcta\" es A, B, C o D. Debes devolver " + faltan + " preguntas distintas dentro de la lista."
+                    + "\n\nTEXTO:\n" + base;
             try {
                 JsonArray arr = JsonParser.parseString(generar(prompt, true)).getAsJsonObject().getAsJsonArray("preguntas");
                 for (JsonElement el : arr) {
+                    if (res.size() >= numPreguntas) break;
                     JsonObject o = el.getAsJsonObject();
                     JsonArray ops = o.getAsJsonArray("opciones");
                     int idx = "ABCD".indexOf(o.get("correcta").getAsString().trim().toUpperCase().charAt(0));
                     if (ops.size() != 4 || idx < 0) continue;
+                    String enunciado = o.get("enunciado").getAsString();
+                    boolean repetida = false;
+                    for (Pregunta q : res) if (q.enunciado().equalsIgnoreCase(enunciado)) repetida = true;
+                    if (repetida) continue;
                     List<String> opciones = new ArrayList<>();
                     ops.forEach(x -> opciones.add(x.getAsString()));
-                    res.add(new Pregunta(0, o.get("enunciado").getAsString(), opciones, idx));
+                    res.add(new Pregunta(0, enunciado, opciones, idx));
                 }
             } catch (JsonParseException | IllegalStateException | NullPointerException | StringIndexOutOfBoundsException e) {
-                // respuesta mal formada: se reintenta una vez
+                // respuesta mal formada: se vuelve a intentar
             }
         }
         if (res.isEmpty()) throw new IOException("El modelo no devolvió preguntas válidas. Inténtalo de nuevo.");
