@@ -1,0 +1,234 @@
+/* ===== TurboExam 2.0 – hoja de estilos (tema claro por defecto; la clase "dark" activa el oscuro) ===== */
+
+.root {
+    -c-bg: #F3F4F9;
+    -c-card: #FFFFFF;
+    -c-text: #1F2937;
+    -c-muted: #6B7280;
+    -c-primary: #4F46E5;
+    -c-primary-dark: #4338CA;
+    -c-soft: #EEF2FF;
+    -c-border: #E5E7EB;
+    -c-ok: #16A34A;
+    -c-bad: #DC2626;
+    -c-warn: #F59E0B;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: -c-bg;
+    -fx-focus-color: -c-primary;
+    -fx-faint-focus-color: transparent;
+}
+
+.root.dark {
+    -c-bg: #0F172A;
+    -c-card: #1E293B;
+    -c-text: #F1F5F9;
+    -c-muted: #94A3B8;
+    -c-primary: #6366F1;
+    -c-primary-dark: #4F46E5;
+    -c-soft: #312E81;
+    -c-border: #334155;
+    -fx-base: #334155;
+    -fx-control-inner-background: #1E293B;
+    -fx-background: #0F172A;
+}
+
+/* ----- Texto ----- */
+.label { -fx-text-fill: -c-text; }
+.h1 { -fx-font-size: 22px; -fx-font-weight: bold; }
+.h2 { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -c-text; }
+.muted { -fx-text-fill: -c-muted; }
+.pregunta { -fx-font-weight: bold; -fx-font-size: 14px; }
+
+/* ----- Cabecera y menú ----- */
+.header {
+    -fx-background-color: linear-gradient(to right, #4F46E5, #7C3AED);
+    -fx-padding: 14 22 14 22;
+}
+.header .h1 { -fx-text-fill: white; }
+.header .sub { -fx-text-fill: rgba(255,255,255,0.85); }
+
+.sidebar {
+    -fx-background-color: -c-card;
+    -fx-padding: 16 12 16 12;
+    -fx-border-color: -c-border;
+    -fx-border-width: 0 1 0 0;
+}
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -c-text;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 11 14 11 14;
+    -fx-background-radius: 10;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.nav-btn:hover { -fx-background-color: -c-soft; }
+.nav-btn:selected { -fx-background-color: -c-primary; -fx-text-fill: white; -fx-font-weight: bold; }
+
+.banner {
+    -fx-background-color: #FEF3C7;
+    -fx-border-color: #F59E0B;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 9 22 9 22;
+}
+.banner .label { -fx-text-fill: #78350F; -fx-font-weight: bold; }
+.root.dark .banner { -fx-background-color: #78350F; }
+.root.dark .banner .label { -fx-text-fill: #FDE68A; }
+
+/* ----- Tarjetas ----- */
+.card {
+    -fx-background-color: -c-card;
+    -fx-background-radius: 14;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 14;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.10), 14, 0, 0, 3);
+}
+.q-card {
+    -fx-background-color: -c-card;
+    -fx-background-radius: 12;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 12;
+    -fx-padding: 14;
+}
+.stat {
+    -fx-background-color: -c-soft;
+    -fx-background-radius: 12;
+    -fx-padding: 12 16 12 16;
+}
+.stat-num { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: -c-primary; }
+.nota-ok { -fx-text-fill: -c-ok; }
+.nota-bad { -fx-text-fill: -c-bad; }
+
+/* ----- Botones ----- */
+.button {
+    -fx-background-color: -c-soft;
+    -fx-text-fill: -c-primary;
+    -fx-background-radius: 8;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+.button:hover { -fx-background-color: derive(-c-soft, -6%); }
+.root.dark .button { -fx-text-fill: #C7D2FE; }
+.button:disabled { -fx-opacity: 0.5; }
+
+.btn-primary, .button:default { -fx-background-color: -c-primary; -fx-text-fill: white; }
+.btn-primary:hover, .button:default:hover { -fx-background-color: -c-primary-dark; }
+.root.dark .btn-primary, .root.dark .button:default { -fx-text-fill: white; }
+
+.btn-danger { -fx-background-color: #FEE2E2; -fx-text-fill: #B91C1C; }
+.btn-danger:hover { -fx-background-color: #FECACA; }
+.root.dark .btn-danger { -fx-background-color: #7F1D1D; -fx-text-fill: #FECACA; }
+.root.dark .btn-danger:hover { -fx-background-color: #991B1B; }
+
+.btn-ghost { -fx-background-color: rgba(255,255,255,0.18); -fx-text-fill: white; }
+.btn-ghost:hover { -fx-background-color: rgba(255,255,255,0.32); }
+.root.dark .btn-ghost { -fx-text-fill: white; }
+
+.btn-flat { -fx-background-color: transparent; -fx-text-fill: #78350F; -fx-padding: 2 8 2 8; }
+.btn-flat:hover { -fx-background-color: rgba(0,0,0,0.08); }
+.root.dark .btn-flat { -fx-text-fill: #FDE68A; }
+
+/* ----- Campos ----- */
+.text-field, .password-field {
+    -fx-background-color: -c-card;
+    -fx-background-radius: 8;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 8;
+    -fx-padding: 7 10 7 10;
+    -fx-text-fill: -c-text;
+}
+.text-field:focused, .password-field:focused { -fx-border-color: -c-primary; }
+.combo-box-base, .date-picker {
+    -fx-background-color: -c-card;
+    -fx-background-radius: 8;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 8;
+}
+.combo-box .list-cell { -fx-text-fill: -c-text; -fx-background-color: transparent; }
+.check-box { -fx-text-fill: -c-text; }
+.progress-indicator { -fx-progress-color: -c-primary; }
+
+.text-area {
+    -fx-background-color: -c-card;
+    -fx-background-radius: 10;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 10;
+}
+.text-area .content { -fx-background-color: -c-card; -fx-background-radius: 10; }
+.text-area .text { -fx-fill: -c-text; }
+
+.scroll-pane { -fx-background-color: transparent; }
+.scroll-pane > .viewport { -fx-background-color: transparent; }
+
+/* ----- Listas y tablas ----- */
+.list-view {
+    -fx-background-color: -c-card;
+    -fx-background-radius: 10;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 10;
+}
+.list-cell { -fx-background-color: transparent; -fx-padding: 9 12 9 12; -fx-text-fill: -c-text; }
+.list-cell:filled:hover { -fx-background-color: -c-soft; }
+.list-cell:filled:selected { -fx-background-color: -c-soft; -fx-text-fill: -c-text; }
+.list-cell.exam-soon { -fx-border-color: transparent transparent transparent #DC2626; -fx-border-width: 0 0 0 4; }
+.list-cell.exam-warn { -fx-border-color: transparent transparent transparent #F59E0B; -fx-border-width: 0 0 0 4; }
+.list-cell.exam-ok { -fx-border-color: transparent transparent transparent #16A34A; -fx-border-width: 0 0 0 4; }
+.list-cell.exam-past { -fx-opacity: 0.55; }
+
+.table-view {
+    -fx-background-color: -c-card;
+    -fx-background-radius: 10;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 10;
+}
+.table-view .column-header-background { -fx-background-color: -c-soft; }
+.table-view .column-header, .table-view .filler { -fx-background-color: transparent; }
+.table-view .column-header .label { -fx-text-fill: -c-text; -fx-font-weight: bold; }
+.table-row-cell { -fx-background-color: -c-card; }
+.table-row-cell:selected { -fx-background-color: -c-soft; }
+.table-cell { -fx-text-fill: -c-text; }
+
+/* ----- Calendario ----- */
+.cal-head { -fx-font-weight: bold; -fx-text-fill: -c-muted; }
+.cal-day {
+    -fx-background-color: -c-card;
+    -fx-background-radius: 10;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 10;
+    -fx-text-fill: -c-text;
+    -fx-cursor: hand;
+}
+.cal-day:hover { -fx-background-color: -c-soft; }
+.cal-day.cal-exam { -fx-background-color: #FDE68A; -fx-text-fill: #78350F; -fx-font-weight: bold; }
+.cal-day.cal-exam-soon { -fx-background-color: #FCA5A5; -fx-text-fill: #7F1D1D; -fx-font-weight: bold; }
+.cal-day.cal-today { -fx-border-color: -c-primary; -fx-border-width: 2; }
+
+.chip { -fx-padding: 3 10 3 10; -fx-background-radius: 10; -fx-font-size: 11px; }
+.chip-exam { -fx-background-color: #FDE68A; }
+.chip-soon { -fx-background-color: #FCA5A5; }
+.chip-today { -fx-background-color: -c-card; -fx-border-color: -c-primary; -fx-border-radius: 10; -fx-border-width: 2; }
+.chip-exam, .chip-soon { -fx-text-fill: #1F2937; }
+
+/* ----- Tests ----- */
+.radio-button { -fx-text-fill: -c-text; }
+.radio-button.opt-ok { -fx-text-fill: -c-ok; -fx-font-weight: bold; }
+.radio-button.opt-wrong { -fx-text-fill: -c-bad; }
+
+/* ----- Gráfica ----- */
+.chart-title { -fx-text-fill: -c-text; }
+.axis-label { -fx-text-fill: -c-text; }
+.axis .tick-label { -fx-text-fill: -c-text; }
+.chart-legend { -fx-background-color: transparent; }
+.chart-legend-item { -fx-text-fill: -c-text; }
+.chart-plot-background { -fx-background-color: transparent; }
+
+/* ----- Diálogos ----- */
+.dialog-pane { -fx-background-color: -c-bg; }
+.dialog-pane > .header-panel { -fx-background-color: -c-soft; }
+.dialog-pane > .header-panel .label { -fx-text-fill: -c-text; -fx-font-weight: bold; }
+.dialog-pane > .content.label { -fx-text-fill: -c-text; }
